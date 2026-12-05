@@ -27,7 +27,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Starting Test Stage'
-                sh 'test -f README.md'
+                bat 'if exist README.md (echo README.md found) else (exit /b 1)'
                 echo 'All tests passed successfully'
             }
         }
